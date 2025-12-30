@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+        - id: user-management-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/users/**
+        - id: learning-content-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/content/**
+        - id: progress-tracking-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/progress/**
+        - id: ai-services
+          uri: http://localhost:8000
+          predicates:
+            - Path=/api/ai/**
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+  redis:
+    host: localhost
+    port: 6379
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

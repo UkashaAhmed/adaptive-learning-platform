@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: progress-tracking-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/adaptive_learning
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: false
+  redis:
+    host: redis
+    port: 6379
+
+server:
+  port: 8083
+
+# InfluxDB configuration
+influxdb:
+  url: http://influxdb:8086
+  token: adaptive-learning-token
+  org: adaptive-learning
+  bucket: behavioral-metrics
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+      service: progress-tracking
+
+logging:
+  level:
+    com.adaptivelearning: DEBUG
+    org.springframework.security: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  file:
+    name: logs/progress-tracking.log

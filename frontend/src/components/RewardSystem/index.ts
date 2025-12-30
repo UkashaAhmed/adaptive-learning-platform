@@ -1,0 +1,1 @@
+export { RewardSystem } from './RewardSystem';

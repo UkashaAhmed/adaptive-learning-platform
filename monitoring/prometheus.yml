@@ -1,0 +1,74 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "rules/*.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # API Gateway
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:8080']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+
+  # User Management Service
+  - job_name: 'user-management-service'
+    static_configs:
+      - targets: ['user-management-service:8081']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+
+  # Learning Content Service
+  - job_name: 'learning-content-service'
+    static_configs:
+      - targets: ['learning-content-service:8082']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+
+  # Progress Tracking Service
+  - job_name: 'progress-tracking-service'
+    static_configs:
+      - targets: ['progress-tracking-service:8083']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+
+  # AI Services
+  - job_name: 'ai-services'
+    static_configs:
+      - targets: ['ai-services:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # Infrastructure monitoring
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+    scrape_interval: 30s
+
+  - job_name: 'mongodb'
+    static_configs:
+      - targets: ['mongodb:27017']
+    scrape_interval: 30s
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    scrape_interval: 30s
+
+  - job_name: 'influxdb'
+    static_configs:
+      - targets: ['influxdb:8086']
+    metrics_path: '/metrics'
+    scrape_interval: 30s

@@ -1,0 +1,33 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: progress-tracking-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/adaptive_learning
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# InfluxDB configuration
+influxdb:
+  url: http://localhost:8086
+  username: admin
+  password: password
+  database: behavioral_metrics
+
+logging:
+  level:
+    com.adaptivelearning: DEBUG

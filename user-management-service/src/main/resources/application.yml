@@ -1,0 +1,45 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-management-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/adaptive_learning
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: false
+  redis:
+    host: localhost
+    port: 6379
+
+# Application-specific configuration
+app:
+  encryption:
+    # In production, this should be loaded from a secure key management service
+    # For development, generate a key using EncryptionService.generateKey()
+    key: ${ENCRYPTION_KEY:dGVzdGtleWZvcmRldmVsb3BtZW50dXNlb25seQ==}
+  privacy:
+    coppa:
+      enabled: true
+      age-threshold: 13
+    ferpa:
+      enabled: true
+    data-retention:
+      auto-purge: true
+      purge-schedule: "0 0 3 * * ?" # Daily at 3 AM
+
+logging:
+  level:
+    com.adaptivelearning: DEBUG
+    org.springframework.security: DEBUG

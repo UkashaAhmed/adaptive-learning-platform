@@ -1,0 +1,16 @@
+{
+  "name": "specialneedsapp",
+  "version": "1.0.0",
+  "description": "An adaptive learning platform designed specifically for neurodivergent children aged 5-14, providing personalized educational experiences that adjust in real-time based on individual learning patterns, attention spans, and sensory needs.",
+  "main": "cors-test-server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1"
+  }
+}

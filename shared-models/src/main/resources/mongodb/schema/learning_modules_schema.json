@@ -1,0 +1,208 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["title", "subject", "baseDifficulty", "targetAgeRange"],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "title": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Title of the learning module"
+      },
+      "description": {
+        "bsonType": "string",
+        "maxLength": 1000,
+        "description": "Description of the learning module"
+      },
+      "subject": {
+        "bsonType": "string",
+        "enum": ["MATH", "READING", "MEMORY", "REASONING", "SOCIAL_SKILLS", "EMOTIONAL_REGULATION", "EXECUTIVE_FUNCTION", "COMMUNICATION", "SCIENCE", "ART", "MUSIC"],
+        "description": "Subject area of the learning module"
+      },
+      "baseDifficulty": {
+        "bsonType": "string",
+        "enum": ["VERY_EASY", "EASY", "NORMAL", "HARD", "VERY_HARD"],
+        "description": "Base difficulty level of the module"
+      },
+      "targetAgeRange": {
+        "bsonType": "object",
+        "required": ["minAge", "maxAge"],
+        "properties": {
+          "minAge": {
+            "bsonType": "int",
+            "minimum": 5,
+            "maximum": 14
+          },
+          "maxAge": {
+            "bsonType": "int",
+            "minimum": 5,
+            "maximum": 14
+          }
+        }
+      },
+      "optimizedFor": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "enum": ["ADHD", "AUTISM", "DYSLEXIA", "DYSCALCULIA", "DYSGRAPHIA", "SENSORY_PROCESSING_DISORDER", "EXECUTIVE_FUNCTION_DISORDER", "OTHER"]
+        },
+        "description": "Neurodivergences this module is optimized for"
+      },
+      "activities": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["id", "title", "activityType", "difficulty"],
+          "properties": {
+            "id": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "title": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": {
+              "bsonType": "string",
+              "maxLength": 500
+            },
+            "activityType": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "difficulty": {
+              "bsonType": "string",
+              "enum": ["VERY_EASY", "EASY", "NORMAL", "HARD", "VERY_HARD"]
+            },
+            "estimatedDurationMinutes": {
+              "bsonType": "int",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "content": {
+              "bsonType": "object"
+            },
+            "instructions": {
+              "bsonType": "object"
+            },
+            "assessmentCriteria": {
+              "bsonType": "object"
+            },
+            "isRequired": {
+              "bsonType": "bool"
+            },
+            "orderIndex": {
+              "bsonType": "int",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "adaptationRules": {
+        "bsonType": "object",
+        "properties": {
+          "difficultyRules": {
+            "bsonType": "object"
+          },
+          "sensoryRules": {
+            "bsonType": "object"
+          },
+          "timingRules": {
+            "bsonType": "object"
+          },
+          "rewardRules": {
+            "bsonType": "object"
+          },
+          "contentRules": {
+            "bsonType": "object"
+          }
+        }
+      },
+      "sensoryRequirements": {
+        "bsonType": "object",
+        "properties": {
+          "recommendedSoundLevel": {
+            "bsonType": "string",
+            "enum": ["VERY_LOW", "LOW", "NORMAL", "HIGH", "VERY_HIGH"]
+          },
+          "recommendedVisualLevel": {
+            "bsonType": "string",
+            "enum": ["VERY_LOW", "LOW", "NORMAL", "HIGH", "VERY_HIGH"]
+          },
+          "recommendedMotionLevel": {
+            "bsonType": "string",
+            "enum": ["VERY_LOW", "LOW", "NORMAL", "HIGH", "VERY_HIGH"]
+          },
+          "requiresLowStimulation": {
+            "bsonType": "bool"
+          },
+          "supportsHighContrast": {
+            "bsonType": "bool"
+          },
+          "hasAudioContent": {
+            "bsonType": "bool"
+          },
+          "hasVisualAnimations": {
+            "bsonType": "bool"
+          },
+          "hasInteractiveElements": {
+            "bsonType": "bool"
+          }
+        }
+      },
+      "version": {
+        "bsonType": "string",
+        "pattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "authorId": {
+        "bsonType": "string"
+      },
+      "authorName": {
+        "bsonType": "string",
+        "maxLength": 100
+      },
+      "isActive": {
+        "bsonType": "bool"
+      },
+      "isPublished": {
+        "bsonType": "bool"
+      },
+      "estimatedDurationMinutes": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 300
+      },
+      "tags": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "maxLength": 50
+        }
+      },
+      "learningObjectives": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "maxLength": 200
+        }
+      },
+      "prerequisites": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "maxLength": 100
+        }
+      },
+      "createdAt": {
+        "bsonType": "date"
+      },
+      "updatedAt": {
+        "bsonType": "date"
+      }
+    }
+  }
+}

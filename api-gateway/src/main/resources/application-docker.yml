@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: user-management
+          uri: http://user-management-service:8081
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=2
+        - id: learning-content
+          uri: http://learning-content-service:8082
+          predicates:
+            - Path=/api/content/**
+          filters:
+            - StripPrefix=2
+        - id: progress-tracking
+          uri: http://progress-tracking-service:8083
+          predicates:
+            - Path=/api/progress/**
+          filters:
+            - StripPrefix=2
+        - id: ai-services
+          uri: http://ai-services:8000
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: 
+              - "http://localhost:3000"
+              - "http://frontend:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+  redis:
+    host: redis
+    port: 6379
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+      service: api-gateway
+
+logging:
+  level:
+    com.adaptivelearning: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  file:
+    name: logs/api-gateway.log
